@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bir Sorum Var ☕</title>
+  <meta name="description" content="Seninle kahve içmek istiyorum 🥰" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #100b14;
+      --card-bg:  rgba(255,255,255,0.035);
+      --border:   rgba(255,255,255,0.09);
+      --cream:    #fdf0e0;
+      --amber:    #d4873a;
+      --amber2:   #f0a85a;
+      --rose:     #e8607a;
+      --rose-glow:rgba(232,96,122,0.25);
+      --amber-glow:rgba(212,135,58,0.35);
+      --text-dim: rgba(255,255,255,0.45);
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Background gradient orbs ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: orbFloat ease-in-out infinite;
+    }
+    .orb1 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(212,135,58,0.18) 0%, transparent 70%); top: -140px; left: -100px; animation-duration: 12s; }
+    .orb2 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(232,96,122,0.13) 0%, transparent 70%); bottom: -100px; right: -80px; animation-duration: 15s; animation-delay: -5s; }
+    .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(180,100,220,0.10) 0%, transparent 70%); top: 50%; left: 60%; animation-duration: 18s; animation-delay: -8s; }
+
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(30px,-20px) scale(1.05); }
+      66%      { transform: translate(-20px,15px) scale(0.97); }
+    }
+
+    /* ── Floating icons ── */
+    .floater {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 0;   transform: translateY(0) rotate(0deg) scale(0.5); }
+      8%   { opacity: 0.7; }
+      85%  { opacity: 0.4; }
+      100% { opacity: 0;   transform: translateY(-110vh) rotate(360deg) scale(1.2); }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(30px) saturate(1.4);
+      -webkit-backdrop-filter: blur(30px) saturate(1.4);
+      border-radius: 36px;
+      padding: 56px 64px 52px;
+      text-align: center;
+      max-width: 500px;
+      width: 92%;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04),
+        0 30px 70px rgba(0,0,0,0.55),
+        0 0 80px -20px var(--amber-glow),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: cardIn 1s cubic-bezier(0.34,1.56,0.64,1) both;
+      z-index: 10;
+    }
+
+    @keyframes cardIn {
+      from { opacity:0; transform: translateY(50px) scale(0.88); }
+      to   { opacity:1; transform: translateY(0)    scale(1); }
+    }
+
+    /* shimmer border */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 37px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(212,135,58,0.5), rgba(232,96,122,0.3), transparent, rgba(212,135,58,0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* ── Coffee cup with steam ── */
+    .cup-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 28px;
+    }
+
+    .cup-emoji {
+      font-size: 76px;
+      display: block;
+      animation: cupWobble 4s ease-in-out infinite;
+      filter: drop-shadow(0 4px 24px rgba(212,135,58,0.6)) drop-shadow(0 0 60px rgba(212,135,58,0.25));
+    }
+
+    @keyframes cupWobble {
+      0%,100% { transform: rotate(-4deg) scale(1); }
+      25%     { transform: rotate(4deg) scale(1.04); }
+      50%     { transform: rotate(-2deg) scale(1.01); }
+      75%     { transform: rotate(3deg) scale(1.03); }
+    }
+
+    /* steam lines */
+    .steam {
+      position: absolute;
+      top: -18px;
+      display: flex;
+      gap: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .steam-line {
+      width: 3px;
+      height: 22px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.55);
+      animation: steamRise 1.8s ease-in-out infinite;
+      filter: blur(1.5px);
+    }
+
+    .steam-line:nth-child(1) { animation-delay: 0s;    height: 18px; }
+    .steam-line:nth-child(2) { animation-delay: 0.35s; height: 26px; }
+    .steam-line:nth-child(3) { animation-delay: 0.7s;  height: 20px; }
+
+    @keyframes steamRise {
+      0%   { opacity:0;   transform: translateY(0)    scaleX(1);   }
+      30%  { opacity:0.6; transform: translateY(-4px) scaleX(1.1); }
+      80%  { opacity:0.3; transform: translateY(-16px) scaleX(0.8); }
+      100% { opacity:0;   transform: translateY(-24px) scaleX(0.5); }
+    }
+
+    /* ── Text ── */
+    .question {
+      font-family: 'Fraunces', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .question span {
+      background: linear-gradient(90deg, var(--amber), var(--rose), var(--amber2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 44px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── Buttons ── */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .btn {
+      padding: 15px 44px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #d4873a 0%, #e8607a 100%);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(212,135,58,0.45), 0 2px 8px rgba(232,96,122,0.35);
+      animation: yesPulse 2.8s ease-in-out infinite;
+    }
+
+    .btn-yes::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+      border-radius: inherit;
+    }
+
+    @keyframes yesPulse {
+      0%,100% { box-shadow: 0 8px 28px rgba(212,135,58,0.45), 0 2px 8px rgba(232,96,122,0.35); }
+      50%     { box-shadow: 0 10px 40px rgba(212,135,58,0.7), 0 4px 16px rgba(232,96,122,0.5), 0 0 0 6px rgba(212,135,58,0.12); }
+    }
+
+    .btn-yes:hover { transform: scale(1.07) translateY(-3px); }
+    .btn-yes:active { transform: scale(0.96); }
+
+    /* invisible size-holder so card doesn't shift */
+    .btn-no-ghost {
+      padding: 15px 44px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      visibility: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #btn-no {
+      padding: 15px 44px;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.55);
+      position: fixed;
+      z-index: 9000;
+      transition: left 0.1s cubic-bezier(0.23,1,0.32,1), top 0.1s cubic-bezier(0.23,1,0.32,1);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── Tooltip on no ── */
+    .no-tooltip {
+      position: fixed;
+      background: rgba(0,0,0,0.75);
+      color: rgba(255,255,255,0.8);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      pointer-events: none;
+      white-space: nowrap;
+      opacity: 0;
+      z-index: 9999;
+      transition: opacity 0.2s;
+    }
+
+    /* ── Success screen ── */
+    #success-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(ellipse at 50% 60%, #1f0f06, #0c0810);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #success-screen.show {
+      display: flex;
+      animation: fadeIn 0.7s ease both;
+    }
+
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    .s-emoji {
+      font-size: 80px;
+      animation: popIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+      filter: drop-shadow(0 0 30px rgba(212,135,58,0.8));
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0) rotate(-25deg); opacity:0; }
+      to   { transform: scale(1) rotate(0);      opacity:1; }
+    }
+
+    .s-title {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      color: var(--cream);
+      margin-top: 26px;
+      text-align: center;
+      animation: slideUp 0.7s 0.25s ease both;
+      text-shadow: 0 0 50px rgba(212,135,58,0.5);
+      line-height: 1.2;
+    }
+
+    .s-sub {
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-top: 14px;
+      animation: slideUp 0.7s 0.45s ease both;
+    }
+
+    .s-hearts {
+      margin-top: 18px;
+      font-size: 1.8rem;
+      animation: slideUp 0.7s 0.6s ease both, heartbeat 1.2s 1.3s ease-in-out infinite;
+      letter-spacing: 8px;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      30%     { transform: scale(1.15); }
+      60%     { transform: scale(1.05); }
+    }
+
+    @keyframes slideUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── Confetti ── */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Bg orbs -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Confetti -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Main Card -->
+<div class="card" id="main-card">
+  <div class="cup-wrap">
+    <div class="steam">
+      <div class="steam-line"></div>
+      <div class="steam-line"></div>
+      <div class="steam-line"></div>
+    </div>
+    <span class="cup-emoji">☕</span>
+  </div>
+
+  <h1 class="question">Benimle <span>kahveye</span><br>çıkar mısın?</h1>
+  <p class="subtitle">✦ Seni bekliyorum ✦</p>
+
+  <div class="btn-row">
+    <button class="btn btn-yes" id="btn-yes" onclick="sayYes()">Evet tabii! 🥰</button>
+    <span class="btn-no-ghost">Hayır</span>
+  </div>
+</div>
+
+<!-- Floating no button (outside card) -->
+<button id="btn-no">Hayır 🙅</button>
+<div class="no-tooltip" id="no-tooltip">Sanki… 😏</div>
+
+<!-- Success Screen -->
+<div id="success-screen">
+  <span class="s-emoji">🎉</span>
+  <h2 class="s-title">Harika! O zaman<br>görüşürüz! ☕</h2>
+  <p class="s-sub">Bu çok güzel olacak…</p>
+  <div class="s-hearts">💕 🤎 ☕ 🤎 💕</div>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   Floating background emojis
+═══════════════════════════════ */
+const floatIcons = ['☕','💕','✨','🫶','🤎','💫','🌸','☕','💖','🍫'];
+for (let i = 0; i < 16; i++) {
+  const el = document.createElement('div');
+  el.className = 'floater';
+  el.textContent = floatIcons[Math.floor(Math.random() * floatIcons.length)];
+  el.style.cssText = `
+    left: ${Math.random() * 100}vw;
+    font-size: ${Math.random() * 16 + 14}px;
+    animation-duration: ${Math.random() * 14 + 10}s;
+    animation-delay: ${Math.random() * 12}s;
+  `;
+  document.body.appendChild(el);
+}
+
+/* ═══════════════════════════════
+   Hayır escape logic
+═══════════════════════════════ */
+const btnNo   = document.getElementById('btn-no');
+const tooltip = document.getElementById('no-tooltip');
+const msgs    = [
+  'Sanki… 😏', 'Aman aman 😄', 'Yok yok! 😂',
+  'Ha ha… hayır! 🏃', 'Yakalamazssın 😎', 'Olmaz olmaz!',
+  'Hop! 🤭', 'Nope! ✌️'
+];
+let msgIdx = 0;
+
+function placeNoNaturally() {
+  const ghost = document.querySelector('.btn-no-ghost');
+  const r = ghost.getBoundingClientRect();
+  btnNo.style.left   = r.left + 'px';
+  btnNo.style.top    = r.top  + 'px';
+  btnNo.style.width  = r.width  + 'px';
+  btnNo.style.height = r.height + 'px';
+}
+
+window.addEventListener('load',  () => setTimeout(placeNoNaturally, 60));
+window.addEventListener('resize', () => setTimeout(placeNoNaturally, 60));
+
+function moveNo(mx, my) {
+  const bw = btnNo.offsetWidth  || 120;
+  const bh = btnNo.offsetHeight ||  52;
+  const pad = 24;
+
+  // Try to move away from cursor
+  let nx, ny, attempts = 0;
+  do {
+    nx = pad + Math.random() * (window.innerWidth  - bw - pad * 2);
+    ny = pad + Math.random() * (window.innerHeight - bh - pad * 2);
+    attempts++;
+  } while (attempts < 15 && Math.hypot(nx - mx, ny - my) < 200);
+
+  btnNo.style.left = nx + 'px';
+  btnNo.style.top  = ny + 'px';
+
+  // Show tooltip near cursor
+  tooltip.textContent = msgs[msgIdx % msgs.length];
+  msgIdx++;
+  tooltip.style.left    = (mx + 14) + 'px';
+  tooltip.style.top     = (my - 36) + 'px';
+  tooltip.style.opacity = '1';
+  clearTimeout(tooltip._t);
+  tooltip._t = setTimeout(() => { tooltip.style.opacity = '0'; }, 900);
+}
+
+btnNo.addEventListener('mouseenter', e => moveNo(e.clientX, e.clientY));
+btnNo.addEventListener('mousemove',  e => moveNo(e.clientX, e.clientY));
+btnNo.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; moveNo(t.clientX, t.clientY); });
+btnNo.addEventListener('click',      e => { e.preventDefault(); moveNo(e.clientX, e.clientY); });
+
+/* ═══════════════════════════════
+   Music
+═══════════════════════════════ */
+const audioEl = new Audio();
+audioEl.src   = 'music.mp3';
+audioEl.loop  = true;
+audioEl.volume = 0;
+
+function playMusic() {
+  audioEl.play().then(() => {
+    // Smooth fade-in over 2 seconds
+    let vol = 0;
+    const step = 0.45 / 40;
+    const fade = setInterval(() => {
+      vol = Math.min(vol + step, 0.45);
+      audioEl.volume = vol;
+      if (vol >= 0.45) clearInterval(fade);
+    }, 50);
+  }).catch(err => {
+    console.warn('Audio play failed:', err);
+  });
+}
+
+/* ═══════════════════════════════
+   Confetti
+═══════════════════════════════ */
+const canvas  = document.getElementById('confetti-canvas');
+const ctx     = canvas.getContext('2d');
+let   parts   = [];
+let   animOn  = false;
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const COLORS = [
+  '#d4873a','#f0a85a','#e8607a','#f9d79a',
+  '#ff6b9d','#c44dff','#4daaff','#44ffb2',
+  '#ffe566','#ffffff','#ffc0cb'
+];
+
+function spawnConfetti(burst) {
+  burst = burst || 180;
+  for (let i = 0; i < burst; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = Math.random() * 14 + 5;
+    parts.push({
+      x: window.innerWidth / 2, y: window.innerHeight * 0.45,
+      vx: Math.cos(a) * s, vy: Math.sin(a) * s - Math.random() * 10,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      size: Math.random() * 10 + 4,
+      rot: Math.random() * 360, rotS: (Math.random() - 0.5) * 9,
+      shape: Math.random() < 0.55 ? 'rect' : 'circle',
+      grav: 0.26 + Math.random() * 0.14,
+      alpha: 1, decay: 0.01 + Math.random() * 0.009
+    });
+  }
+}
+
+function animConfetti() {
+  if (!animOn) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  parts = parts.filter(p => p.alpha > 0);
+  for (const p of parts) {
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.fillStyle   = p.color;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI / 180);
+    if (p.shape === 'rect') ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+    else { ctx.beginPath(); ctx.arc(0,0,p.size/2,0,Math.PI*2); ctx.fill(); }
+    ctx.restore();
+    p.x += p.vx; p.y += p.vy; p.vy += p.grav; p.vx *= 0.992;
+    p.rot += p.rotS; p.alpha -= p.decay;
+  }
+  if (parts.length > 0) { requestAnimationFrame(animConfetti); }
+  else {
+    animOn = false;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    setTimeout(() => {
+      if (document.getElementById('success-screen').classList.contains('show')) {
+        spawnConfetti(160); animOn = true; animConfetti();
+      }
+    }, 1400);
+  }
+}
+
+/* ═══════════════════════════════
+   Yes handler
+═══════════════════════════════ */
+function sayYes() {
+  document.getElementById('success-screen').classList.add('show');
+  playMusic();
+  spawnConfetti(220);
+  animOn = true;
+  animConfetti();
+}
+</script>
+</body>
+</html>
